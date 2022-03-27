@@ -6,7 +6,7 @@ The following RPG Gods data packs are available to use as-is, but they are bette
 * Greek Gods: Greek Fantasy edition
 ## Core concepts
 * [How to install a data pack](https://minecraft.fandom.com/wiki/Data_pack#Usage)
-* Altars
-* Favor
-* Offerings and Sacrifices
-* Perks
+* [Altars](https://github.com/skyjay1/RPG-Gods/wiki/Altars)
+* [Favor](https://github.com/skyjay1/RPG-Gods/wiki/Favor)
+* [Offerings](https://github.com/skyjay1/RPG-Gods/wiki/Offerings) and [Sacrifices](https://github.com/skyjay1/RPG-Gods/wiki/Sacrifices)
+* [Perks](https://github.com/skyjay1/RPG-Gods/wiki/Perks)
