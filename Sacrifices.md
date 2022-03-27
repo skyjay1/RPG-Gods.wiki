@@ -1,7 +1,7 @@
 "Sacrifices" are favor events that are triggered when the player kills a specific entity. This can cause the player to gain or lose favor depending on which creatures they kill.
 
 ## Data
-Each sacrifice is defined as a JSON file located at `data/[namespace]/sacrifice/[deity_name]/[sacrifice_name].json`. The `namespace` and `deity_name` indicate which deity will be affected by the sacrifice. The `sacrifice_name` is not important but must be unique to that deity.
+Each sacrifice is defined as a JSON file located at `data/[namespace]/deity/sacrifice/[deity_name]/[sacrifice_name].json`. The `namespace` and `deity_name` indicate which deity will be affected by the sacrifice. The `sacrifice_name` is not important but must be unique to that deity.
 
 The JSON file can specify:
 * `entity` (ID): the namespaced ID of the entity. If not defined, the sacrifice will not do anything.
@@ -12,7 +12,7 @@ The JSON file can specify:
 * `function_text` (string): a translation key to use in the tooltip text that describes the function. Optional. Defaults to the text `"Something special may happen when you sacrifice this creature"`
 
 ## Example
-This sacrifice is located at `data/greek/sacrifice/zeus/iron_golem.json` and will do the following:
+This sacrifice is located at `data/greek/deity/sacrifice/zeus/iron_golem.json` and will do the following:
 * Add 10 favor points to the player for the deity `greek:zeus`
 * The sacrifice will become "locked" for 5000 ticks after the player kills 2 iron golems.
 * Execute a function at `greek:set_storming` when an iron golem is killed
@@ -26,7 +26,7 @@ This sacrifice is located at `data/greek/sacrifice/zeus/iron_golem.json` and wil
   "function_text": "perk.function.set_storming"
 }
 ```
-This sacrifice is located at `data/greek/sacrifice/artemis/rabbit.json` and adds 2 favor points with `greek:artemis` every time a rabbit is killed. Because `maxuses` and `cooldown` are not defined, the sacrifice will become locked for `12000` ticks after the player kills `16` rabbits.
+This sacrifice is located at `data/greek/deity/sacrifice/artemis/rabbit.json` and adds 2 favor points with `greek:artemis` every time a rabbit is killed. Because `maxuses` and `cooldown` are not defined, the sacrifice will become locked for `12000` ticks after the player kills `16` rabbits.
 ```
 {
   "entity": "minecraft:rabbit",
