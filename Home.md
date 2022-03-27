@@ -4,6 +4,8 @@ Welcome to the RPG Gods wiki! This wiki will provide information necessary to cu
 The following RPG Gods data packs are available to use as-is, but they are better used as a template for modpack creators to build upon.
 * Greek Gods
 * Greek Gods: Greek Fantasy edition
+## Creating an addon
+To add compatibility for RPG Gods, create a data pack with JSON files for altars, offerings, sacrifices, perks, recipes, functions, etc. and a resource pack with localization and textures. Then simply add those to a world where RPG Gods is installed, and the rest will be done for you!
 ## Core concepts
 * [How to install a data pack](https://minecraft.fandom.com/wiki/Data_pack#Usage)
 * [Altars](https://github.com/skyjay1/RPG-Gods/wiki/Altars)
