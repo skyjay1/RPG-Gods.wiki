@@ -134,3 +134,14 @@ This recipe will create an altar that references `data/rpggods/deity/altar/steve
   "altar": "rpggods:steve"
 }
 ```
+
+## Item
+The altar item uses NBT data to determine which texture to use. First, the altar "index" is calculated as a number between 0 and 1. Then the item model JSON file uses the index to select the correct item texture. 
+
+The index represents the alphabetical ordering of the altar. For example, with 4 altars, the index can be `0.25`, `0.5`, `0.75` or `1.0` corresponding to the following altars (in alphabetical order)
+* `abc:altar_a` = `0.25`
+* `abc:altar_z` = `0.5`
+* `xyz:altar_a` = `0.75`
+* `xyz:bbbb` = `1.0`
+
+See the Greek resource pack for an example.
