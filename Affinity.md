@@ -17,3 +17,17 @@ When a mob is tamed by a player, it will:
 * Sit or stand when the owner right-clicks on the mob.
 
 Creatures with custom sitting animations can be defined in the [config](https://github.com/skyjay1/RPG-Gods/wiki/Favor#config-file).
+
+## Data
+In a JSON file, affinity is defined by the following:
+* `type` (string): one of the following: `"passive"`, `"hostile"`, `"flee"`, or `"tame"`
+* `entity` (ID): the ID of the creature (such as `"minecraft:pig"`)
+
+### Example
+This affinity, when used in a perk, will cause cows to be hostile to the player
+```
+"affinity": {
+    "type": "hostile",
+    "entity": "minecraft:cow"
+}
+```
