@@ -42,34 +42,34 @@ Matches some condition to determine if the perk can run.
 * `data` (string): Some data to be used when evaluating the condition
 
 `type` can be one of the following:
-* `patron`: matches when the player has a patron deity
+* `"patron"`: matches when the player has a patron deity
   * `data`: the Deity ID
-* `biome`: matches the biome or biome tag at the player's location
+* `"biome"`: matches the biome or biome tag at the player's location
   * `data`: either the biome type (such as `"WATER"` or `"PLAINS"`) or the biome ID (such as `"minecraft:birch_forest"`)
-* `day`: matches when it is daytime (`data` is not required)
-* `night`: matches when it is nighttime (`data` is not required)
-* `random_tick`: matches when the player's favor updates (every 2-5 seconds by default). Does not require `data`.
-* `mainhand_item`: matches the item in the player's main hand
+* `"day"`: matches when it is daytime (`data` is not required)
+* `"night"`: matches when it is nighttime (`data` is not required)
+* `"random_tick"`: matches when the player's favor updates (every 2-5 seconds by default). Does not require `data`.
+* `"mainhand_item"`: matches the item in the player's main hand
   * `data`: the Item ID
-* `structure`: matches when the player is inside a structure
+* `"structure"`: matches when the player is inside a structure
   * `data`: the structure ID
-* `dimension`: matches when the player is in a specific dimension
+* `"dimension"`: matches when the player is in a specific dimension
   * `data`: the dimension ID
-* `effect_start`: matches when the player gains a potion effect
+* `"effect_start"`: matches when the player gains a potion effect
   * `data`: the potion effect ID
-* `entity_hurt_player`: matches when the player is hurt
+* `"entity_hurt_player"`: matches when the player is hurt
   * `data`: the ID of the creature that hurt the player
-* `entity_killed_player`: matches when the player is killed
+* `"entity_killed_player"`: matches when the player is killed
   * `data`: the ID of the creature that killed the player
-* `player_hurt_entity`: matches when the player hurts a creature
+* `"player_hurt_entity"`: matches when the player hurts a creature
   * `data`: the ID of the creature that is hurt
-* `player_killed_entity`: matches when the player kills a creature
+* `"player_killed_entity"`: matches when the player kills a creature
   * `data`: the ID of the creature that is killed
-* `player_interact_entity`: matches when the player right-clicks a creature
+* `"player_interact_entity"`: matches when the player right-clicks a creature
   * `data`: the ID of the creature that is clicked
-* `player_ride_entity`: matches when the player is riding an entity. Best if used along with `random_tick`
+* `"player_ride_entity"`: matches when the player is riding an entity. Best if used along with `random_tick`
   * `data`: the ID of the vehicle entity (boat, horse, etc.)
-* `enter_combat`: matches when the player begins a fight (`data` is not required)
+* `"enter_combat"`: matches when the player begins a fight (`data` is not required)
 
 #### Example
 This condition will match when a player is hurt by a wolf AND it is night time.
@@ -86,6 +86,54 @@ This condition will match when a player is hurt by a wolf AND it is night time.
 ```
 
 ### Perk Action
+Defines an action to perform when the perk runs. The JSON file can specify:
+* `type` (string): the type of action. Required.
+* `data` (string): some data for the action. Optional.
+* `id` (namespace:id): some ID for the action. Optional.
+* `tag` ([NBT Tag](https://minecraft-archive.fandom.com/wiki/NBT_Tags)): some NBT tag for the action. Optional.
+* `item` (Item Stack): some Item Stack for the action. Optional.
+* `favor` (number): some favor amount for the action. Optional.
+* `multiplier` (number): some multiplier for the action. Optional.
+* `affinity` ([Affinity](https://github.com/skyjay1/RPG-Gods/wiki/Affinity#data)): some affinity for the action. Optional. 
+* `hidden` (boolean): whether to show this perk action in the Favor GUI (when the perk is not hidden)
+
+Use different tags depending on the `type`. `type` can be one of the following:
+* `"function"`: a function to run
+  * Requires `id` to be an MC Function ID
+* `"potion"`: a potion effect to give the player
+  * Requires `tag` to be a Potion NBT tag
+* `"summon"`: an entity to summon near the player
+  * Requires `tag` to be an entity NBT tag
+  * Optional: use `multiplier` to define the maximum distance from the player to summon the entity
+* `"item"`: an item to give the player
+  * Requires `item` to be an Item Stack tag
+* `"favor"`: an amount of favor to give the player
+  * Requires `favor` to be the number of favor points to add or remove
+* `"affinity"`: a creature affinity to activate
+  * Requires `affinity` to be an [Affinity](https://github.com/skyjay1/RPG-Gods/wiki/Affinity#data) tag
+  * **Perk Conditions are ignored except when using the `tame` affinity**
+* `"arrow_damage"`: an amount of damage to multiply when the player shoots an arrow
+  * Requires `multiplier` to be the damage multiplier (where `0` means no damage, `1.5` means 150% damage, etc.)
+* `"arrow_effect": a tipped arrow effect to give when the player shoots an arrow
+  * Requires `potion` to be a Potion tag
+* `"arrow_count": a number of "bonus" arrows to shoot when the player shoots an arrow
+  * Requires `multiplier` which is the number of arrows to add. Must be positive.
+* `"offspring"`: an amount of offspring to add (or remove) when the player breeds baby animals
+  * Requires `multiplier` which is the number of offspring to add _or remove_. If `multiplier` is `-1` then no baby offspring will be born
+* `"crop_growth"`: grows or reverses crops near the player (within 5 blocks)
+  * Requires `multiplier` which is the number of growth stages to add _or remove_.
+* `"crop_harvest"`: adds or removes item drops when the player harvests a crop
+  * Requires `multiplier` which is the number of item drops to add _or remove_.
+* `"autosmelt"`: allows the player to automatically smelt blocks that they mine (except when using a Silk Touch tool)
+  * No other tags are required.
+* `"unsmelt"`: causes ore blocks to drop cobblestone when the player attempts to mine.
+  * No other tags are required.
+* `"special_price"`: adds or removes discount prices with villagers
+ * Requires `multiplier` which is the amount to increase or decrease prices for villager trades
+* `"patron"`: causes the player to declare or lose a patron deity
+  * Requires `id` which is the deity ID
+* `"xp"`: adds or removes experience when the player picks up an XP orb
+  * Requires `multiplier` which is the amount to multiply XP (where `0` means no XP, `1.5` means 150% XP, etc.)
 
 #### Example
 
