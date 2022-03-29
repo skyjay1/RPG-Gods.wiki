@@ -1,4 +1,4 @@
-"Perks" are favor events that can be caused by a wide variety of actions and can affect the player in many different ways.
+"Perks" are favor events that can be caused by a wide variety of actions and can affect the player in many different ways. Click [here](https://github.com/skyjay1/RPG-Gods/wiki/Perks#example-3) for a full example.
 
 ## Data
 Each perk is defined as a JSON file at `data/[namespace]/deity/perk/[deity_name]/[perk_name].json`. The `perk_name` is not important but must be unique to the deity.
@@ -136,5 +136,143 @@ Use different tags depending on the `type`. `type` can be one of the following:
   * Requires `multiplier` which is the amount to multiply XP (where `0` means no XP, `1.5` means 150% XP, etc.)
 
 #### Example
-
+This Perk Action will give the player Poison I for 220 ticks (11 seconds)
+```
+"action": [
+    {
+        "type": "potion",
+        "tag": {
+            "id": "minecraft:poison",
+            "Amplifier": 0,
+            "Duration": 220
+        }
+    }
+]
+``` 
+This perk action will give the player a diamond and summon a powered creeper within 4 blocks.
+```
+"action": [
+    {
+        "type": "item",
+        "item": {
+            "id": "minecraft:diamond",
+            "Count": 1
+        }
+    },
+    {
+        "type": "summon",
+        "tag": {
+            "id": "minecraft:creeper",
+            "powered": true,
+            "CustomName": "\"Wrath of Zeus\""
+        },
+        "multiplier": 4
+    }
+]
+```
 ## Example
+This perk has a 1.5% chance each favor update (about every 2-5 seconds) to give the player the Invisibility potion effect while they are in the Nether. The player must have favor with `greek:hades` between level 5 and level 10. After the perk runs, it will be 8900 ticks (about 7 minutes) before it can run again.
+```
+{
+    "icon": {
+        "item": "minecraft:spider_eye",
+        "color": 14277081
+    },
+    "range": {
+        "deity": "greek:hades",
+        "minlevel": 5,
+        "maxlevel": 10
+    },
+    "condition": [
+        {
+            "type": "random_tick"
+        },
+        {
+            "type": "dimension",
+            "data": "minecraft:the_nether"
+        }
+    ],
+    "action": [
+        {
+            "type": "potion",
+            "tag": {
+                "Potion": "minecraft:invisibility",
+                "Amplifier": 0,
+                "Duration": 1600
+            }
+        }
+    ],
+    "cooldown": 8900,
+    "cooldown_category": "hades:potion",
+    "chance": 0.015
+}
+```
+
+This perk has a 100% chance of reducing a villager trade and has no cooldown. It will run when the player has favor with `greek:hermes` between level 2 and level 4
+```
+{
+    "icon": {
+        "item": "minecraft:emerald",
+        "color": 4128580
+    },
+    "range": {
+        "deity": "greek:hermes",
+        "minlevel": 2,
+        "maxlevel": 4
+    },
+    "action": {
+        "type": "special_price",
+        "multiplier": -2
+    },
+    "cooldown_category": "special_price_down",
+    "cooldown": 0
+}
+```
+
+The perk has a 6.4% chance of running when these conditions are met:
+* The player has favor with `greek:poseidon` between level 4 and level 10
+* _and_ player is riding a horse
+* _and_ during a random update
+
+The perk will summon a splash potion of swiftness at the player's position.
+```
+{
+    "icon": {
+        "item": "minecraft:saddle",
+        "color": 65535
+    },
+    "range": {
+        "deity": "greek:poseidon",
+        "minlevel": 4,
+        "maxlevel": 10
+    },
+    "condition": [
+        {
+            "type": "random_tick"
+        },
+        {
+            "type": "player_ride_entity",
+            "data": "minecraft:horse"
+        }
+    ],
+    "action": [
+        {
+            "type": "summon",
+            "tag": {
+                "id": "minecraft:potion",
+                "Item": {
+                    "id": "minecraft:splash_potion",
+                    "Count": 1,
+                    "tag": {
+                        "Potion": "minecraft:swiftness"
+                    }
+                }
+            },
+            "multiplier": 0
+        }
+    ],
+    "chance": 0.064,
+    "cooldown_category": "riding_horse",
+    "cooldown": 8000
+}
+```
