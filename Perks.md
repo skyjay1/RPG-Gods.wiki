@@ -20,9 +20,9 @@ Defines how to display a perk in the Favor GUI.
 
 ### Favor Range
 Defines a range of favor levels with a given deity. Used to determine if a player meets some favor criteria. The JSON must define:
-`deity` (Deity ID): The namespaced deity ID, such as `"greek:athena"`.
-`minlevel` (number): The minimum favor level. Can be negative.
-`maxlevel` (number): The maximum favor level. Can be negative.
+* `deity` (Deity ID): The namespaced deity ID, such as `"greek:athena"`.
+* `minlevel` (number): The minimum favor level. Can be negative.
+* `maxlevel` (number): The maximum favor level. Can be negative.
 
 If `minlevel` is greater than `maxlevel` then the two will automatically be swapped.
 
@@ -41,7 +41,7 @@ Matches some condition to determine if the perk can run.
 * `type` (string): The type of condition
 * `data` (string): Some data to be used when evaluating the condition
 
-`type` can be one of the following:
+Here are the possible values for `type` and the other tags that are required for each one:
 * `"patron"`: matches when the player has a patron deity
   * `data`: the Deity ID
 * `"biome"`: matches the biome or biome tag at the player's location
