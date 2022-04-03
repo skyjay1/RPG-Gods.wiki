@@ -114,9 +114,9 @@ Use different tags depending on the `type`. `type` can be one of the following:
   * **Perk Conditions are ignored except when using the `tame` affinity**
 * `"arrow_damage"`: an amount of damage to multiply when the player shoots an arrow
   * Requires `multiplier` to be the damage multiplier (where `0` means no damage, `1.5` means 150% damage, etc.)
-* `"arrow_effect": a tipped arrow effect to give when the player shoots an arrow
+* `"arrow_effect"`: a tipped arrow effect to give when the player shoots an arrow
   * Requires `potion` to be a Potion tag
-* `"arrow_count": a number of "bonus" arrows to shoot when the player shoots an arrow
+* `"arrow_count"`: a number of "bonus" arrows to shoot when the player shoots an arrow
   * Requires `multiplier` which is the number of arrows to add. Must be positive.
 * `"offspring"`: an amount of offspring to add (or remove) when the player breeds baby animals
   * Requires `multiplier` which is the number of offspring to add _or remove_. If `multiplier` is `-1` then no baby offspring will be born
@@ -124,6 +124,11 @@ Use different tags depending on the `type`. `type` can be one of the following:
   * Requires `multiplier` which is the number of growth stages to add _or remove_.
 * `"crop_harvest"`: adds or removes item drops when the player harvests a crop
   * Requires `multiplier` which is the number of item drops to add _or remove_.
+* `"damage"`: used with `entity_hurt_player` and `player_hurt_entity` conditions to multiply damage
+  * Requires `multiplier` which is the amount to multiply damage dealt/received
+* `"durability"`: adds or removes item durability
+  * Requires `multiplier` which is the percentage of durability to add or remove
+  * Requires `data` which is the item slot (`"mainhand"`, `"offhand"`, `"head"`, `"chest"`, `"legs"`, or `"feet"`)
 * `"autosmelt"`: allows the player to automatically smelt blocks that they mine (except when using a Silk Touch tool)
   * No other tags are required.
 * `"unsmelt"`: causes ore blocks to drop cobblestone when the player attempts to mine.
