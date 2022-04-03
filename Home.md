@@ -3,8 +3,8 @@ Welcome to the RPG Gods wiki! This wiki will provide information necessary to cu
 ## Data packs
 The following RPG Gods data packs are available to use as-is, but they are better used as a template for modpack creators to build upon.
 * Greek Gods
-  * [Data pack](https://www.curseforge.com/minecraft/mc-mods/rpg-gods/download/3721875) (16.5.0)
-  * [Resource pack](https://www.curseforge.com/minecraft/mc-mods/rpg-gods/download/3721877) (16.5.0)
+  * [Data pack](https://www.curseforge.com/minecraft/mc-mods/rpg-gods/download/3732631) (16.5.1)
+  * [Resource pack](https://www.curseforge.com/minecraft/mc-mods/rpg-gods/download/3732634) (16.5.1)
 * Greek Gods: Greek Fantasy edition
   * WIP
 ## Creating an addon
