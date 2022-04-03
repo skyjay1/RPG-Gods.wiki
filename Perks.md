@@ -50,7 +50,7 @@ Here are the possible values for `type` and the other tags that are required for
 * `"night"`: matches when it is nighttime (`data` is not required)
 * `"random_tick"`: matches when the player's favor updates (every 2-5 seconds by default). Does not require `data`.
 * `"mainhand_item"`: matches the item in the player's main hand
-  * `data`: the Item ID
+  * `data`: the Item ID (such as `"minecraft:bamboo"`) or item tag prefixed by `"#"` (such as `"#forge:crops"`)
 * `"structure"`: matches when the player is inside a structure
   * `data`: the structure ID
 * `"dimension"`: matches when the player is in a specific dimension
@@ -67,8 +67,11 @@ Here are the possible values for `type` and the other tags that are required for
   * `data`: the ID of the creature that is killed
 * `"player_interact_entity"`: matches when the player right-clicks a creature
   * `data`: the ID of the creature that is clicked
+* `"player_interact_block"`: matches when the player right-clicks a block
+  * `data`: the ID of the block (such as `"minecraft:farmland"`) or block tag prefixed by `"#"` (such as `"forge:ores"`)
 * `"player_ride_entity"`: matches when the player is riding an entity. Best if used along with `random_tick`
   * `data`: the ID of the vehicle entity (boat, horse, etc.)
+* `"player_crouching"`: matches when the player is crouching (`data` is not required)
 * `"enter_combat"`: matches when the player begins a fight (`data` is not required)
 
 #### Example
