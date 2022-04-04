@@ -137,9 +137,11 @@ Use different tags depending on the `type`. `type` can be one of the following:
 * `"unsmelt"`: causes ore blocks to drop cobblestone when the player attempts to mine.
   * No other tags are required.
 * `"special_price"`: adds or removes discount prices with villagers
- * Requires `multiplier` which is the amount to increase or decrease prices for villager trades
+  * Requires `multiplier` which is the amount to increase or decrease prices for villager trades
 * `"patron"`: causes the player to declare or lose a patron deity
   * Requires `id` which is the deity ID
+  * Optional: `favor` is the amount of favor points to add/remove from the previous patron
+  * Optional: `multiplier` is the amount to add/remove to favor decay for the new patron
 * `"xp"`: adds or removes experience when the player picks up an XP orb
   * Requires `multiplier` which is the amount to multiply XP (where `0` means no XP, `1.5` means 150% XP, etc.)
 
