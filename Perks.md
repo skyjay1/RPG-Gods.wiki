@@ -140,8 +140,8 @@ Use different tags depending on the `type`. `type` can be one of the following:
   * Requires `multiplier` which is the amount to increase or decrease prices for villager trades
 * `"patron"`: causes the player to declare or lose a patron deity
   * Requires `id` which is the deity ID
-  * Optional: `favor` is the amount of favor points to add/remove from the previous patron
-  * Optional: `multiplier` is the amount to add/remove to favor decay for the new patron
+  * Optional: use `favor` to add/remove favor points from the previous patron
+  * Optional: use `multiplier` to add/remove favor decay for the new patron (from 0 to 1)
 * `"xp"`: adds or removes experience when the player picks up an XP orb
   * Requires `multiplier` which is the amount to multiply XP (where `0` means no XP, `1.5` means 150% XP, etc.)
 
