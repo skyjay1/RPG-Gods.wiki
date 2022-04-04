@@ -7,7 +7,7 @@ The amount of favor each player has with a specific deity is represented by poin
 Each player's favor with each deity will tend toward level 0 over time. The speed at which their favor decays depends on the [config](#config-file) values for `"favor_update_rate"`, `"favor_decay_rate"`, and `"favor_decay_amount"`. Each deity can be configured to have a custom decay rate using [commands](#commands).
 
 ## Patron
-Each player can have 1 patron deity. Some perks may only be available for players who have declared that deity as their patron. Currently, the only way to declare a patron is through commands or another perk.
+Each player can have 1 patron deity. Some perks may only be available for players who have declared that deity as their patron. Currently, the only way to declare a patron is through [commands](#commands) or another [perk](https://github.com/skyjay1/RPG-Gods/wiki/Perks#perk-action). Favor with a Patron deity decays more slowly.
 
 ## Commands
 The `/favor` command can be used to query or modify favor amounts. It has the following uses:
