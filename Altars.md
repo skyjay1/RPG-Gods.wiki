@@ -4,7 +4,11 @@ Use an altar item to place an altar (similar to an armor stand). Interact with t
 
 In the Pose tab, you can adjust XYZ rotations of each body part, alternate between male and female models, select thin or regular arms, choose to use a rotation preset, or reset the XYZ rotations for that body part.
 
+![Pose tab](https://github.com/skyjay1/img/blob/master/rpggods/altar_gui1.png?raw=true)
+
 In the Items tab, you can place items in the armor and hand inventory slots, place a block (usually a slab) in the block slot, and change the name of the altar. Entering a player name will cause the altar to use that player's skin, as long as they have a verified Minecraft account.
+
+![Items tab](https://github.com/skyjay1/img/blob/master/rpggods/altar_gui2.png?raw=true)
 
 ## Data
 To see and use an altar in-game, create a JSON folder at `data/[namespace]/deity/altar/[altar_name].json`. The JSON file can specify:
