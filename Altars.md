@@ -16,7 +16,6 @@ To see and use an altar in-game, create a JSON folder at `data/[namespace]/deity
 * `name` (string): the ID of the deity for this altar, or a custom name to apply to the altar when it is placed. Optional.
 * `female` (boolean): true to use the female model. Optional. Defaults to false.
 * `slim` (boolean): true to use the model with slim arms. Optional. Defaults to false.
-* `icon` (ItemStack or Item ID): the item to display in the Favor GUI, if this altar is for a deity. Optional. Defaults to empty.
 * `items` ([AltarItems](#altar-items)): the inventory contents and settings of the altar. Optional. Defaults to empty items.
 * `material` (string): not currently used. Optional.
 * `pose` ([AltarPose](#altar-pose)): the rotation settings of the altar model. Optional. Defaults to empty rotations.
@@ -76,17 +75,13 @@ This pose defines head, left arm, and right arm angles. Body parts or rotations 
 ```
 
 ## Example
-This file at `data/greek/deity/hera.json` defines an altar to the deity with ID `greek:hera`
+This file at `data/greek/deity/hera.json` defines an altar to the deity with ID `greek:hera`. The altar holds an iron sword and shield and is on top of a quartz slab.
 ```
 {
   "enabled": true,
   "name": "greek:hera",
   "female": true,
   "slim": true,
-  "icon": {
-    "id": "minecraft:golden_helmet",
-    "Count": 1
-  },
   "items": {
     "mainhand": "minecraft:iron_sword",
     "offhand": "minecraft:shield",
