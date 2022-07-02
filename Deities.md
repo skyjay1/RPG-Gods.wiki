@@ -5,6 +5,7 @@ Each deity is defined as a JSON file located at `data/[namespace]/deity/deity/[d
 
 The JSON file can specify:
 * `name` (Deity ID): the ID of the deity. Required.
+* `enabled` (boolean): when `false`, the deity will not grant perks or change favor. Defaults to `true`
 * `unlocked` (boolean): `true` if the deity is unlocked when the player begins the game. Optional. Defaults to `true`
 * `icon` (Item Stack or Item ID): the item to display in the Favor GUI. Optional. Defaults to empty.
 * `minlevel` (number): the minimum favor level for the deity. Optional. Defaults to -10
