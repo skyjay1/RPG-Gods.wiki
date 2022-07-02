@@ -142,6 +142,8 @@ Use different tags depending on the `type`. `type` can be one of the following:
   * Requires `id` which is the deity ID
   * Optional: use `favor` to add/remove favor points from the previous patron
   * Optional: use `multiplier` to add/remove favor decay for the new patron (from 0 to 1)
+* `"unlock"`: causes the player to unlock a deity
+  * Requires `id` which is the ID of the deity to unlock
 * `"xp"`: adds or removes experience when the player picks up an XP orb
   * Requires `multiplier` which is the amount to multiply XP (where `0` means no XP, `1.5` means 150% XP, etc.)
 
