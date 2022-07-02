@@ -112,6 +112,7 @@ Use different tags depending on the `type`. `type` can be one of the following:
   * Requires `item` to be an Item Stack tag
 * `"favor"`: an amount of favor to give the player
   * Requires `favor` to be the number of favor points to add or remove
+  * Requires `id` which is the deity ID
 * `"affinity"`: a creature affinity to activate
   * Requires `affinity` to be an [Affinity](https://github.com/skyjay1/RPG-Gods/wiki/Affinity#data) tag
   * **Perk Conditions are ignored except when using the `tame` affinity**
