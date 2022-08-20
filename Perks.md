@@ -73,6 +73,12 @@ Here are the possible values for `type` and the other tags that are required for
   * `data`: the ID of the vehicle entity (boat, horse, etc.)
 * `"player_crouching"`: matches when the player is crouching (`data` is not required)
 * `"enter_combat"`: matches when the player begins a fight (`data` is not required)
+* `"near_altar"`: matches when the player is within 8 blocks of an altar.
+  * `data`: the namespaced ID of the altar
+* `"level_up"`: matches when the player favor level increases
+  * `data`: the namespaced ID of the deity
+* `"level_down"`: matches when the player favor level decreases
+  * `data`: the namespaced ID of the deity
 
 #### Example
 This condition will match when a player is hurt by a wolf AND it is night time.
@@ -147,6 +153,9 @@ Use different tags depending on the `type`. `type` can be one of the following:
   * Requires `id` which is the ID of the deity to unlock
 * `"xp"`: adds or removes experience when the player picks up an XP orb
   * Requires `multiplier` which is the amount to multiply XP (where `0` means no XP, `1.5` means 150% XP, etc.)
+* `"add_decay"`: adds or removes favor decay for a deity
+  * Requires `multiplier` which is the amount of favor decay to add or remove
+  * Requires `id` which is the deity ID
 
 #### Example
 This Perk Action will give the player Poison I for 220 ticks (11 seconds)
