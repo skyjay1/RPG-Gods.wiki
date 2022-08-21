@@ -161,7 +161,7 @@ Contains information about the result of declaring a patron.
 * `"deity"`: the namespaced deity ID of the patron. Required.
 * `"penalty"`: the amount of favor to remove from the previous patron, if any. Optional. Defaults to 0.
 * `"decay"`: the amount to change favor decay chance for the new patron. This is reset to the value in the config when the patron changes. Optional. Defaults to 0.
-* `"perk_chance"`: the amount to add to the probability of "random tick" perks. This is reset to the base perk chance when the patron changes. Optional. Defaults to 0.
+* `"perk_chance"`: the amount to add to the probability of perks given by the deity. This is reset to the base perk chance when the patron changes. Optional. Defaults to 0.
 
 ##### Patron Example
 ```
