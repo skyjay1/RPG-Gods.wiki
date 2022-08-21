@@ -105,7 +105,7 @@ Defines an action to perform when the perk runs. The JSON file can specify:
 * `multiplier` (number): some multiplier for the action. Optional.
 * `affinity` ([Affinity](https://github.com/skyjay1/RPG-Gods/wiki/Affinity#data)): some affinity for the action. Optional. 
 * `patron` ([Patron](#patron)): some patron data for the action. Optional.
-* `hidden` (boolean): whether to show this perk action in the Favor GUI (when the perk is not hidden)
+* `hidden` (boolean): whether to show this perk action in the Favor GUI (when the perk is not hidden). Optional.
 
 Use different tags depending on the `type`. `type` can be one of the following:
 * `"function"`: a function to run
@@ -161,7 +161,7 @@ Contains information about the result of declaring a patron.
 * `"deity"`: the namespaced deity ID of the patron. Required.
 * `"penalty"`: the amount of favor to remove from the previous patron, if any. Optional. Defaults to 0.
 * `"decay"`: the amount to change favor decay chance for the new patron. This is reset to the value in the config when the patron changes. Optional. Defaults to 0.
-* `"perk_chance"`: the amount to add to the probability of "random tick" perks. This is reset to 0 when the patron changes. Optional. Defaults to 0.
+* `"perk_chance"`: the amount to add to the probability of "random tick" perks. This is reset to the base perk chance when the patron changes. Optional. Defaults to 0.
 
 ##### Patron Example
 ```
