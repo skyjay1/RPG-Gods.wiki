@@ -104,6 +104,7 @@ Defines an action to perform when the perk runs. The JSON file can specify:
 * `favor` (number): some favor amount for the action. Optional.
 * `multiplier` (number): some multiplier for the action. Optional.
 * `affinity` ([Affinity](https://github.com/skyjay1/RPG-Gods/wiki/Affinity#data)): some affinity for the action. Optional. 
+* `patron` ([Patron](#patron)): some patron data for the action. Optional.
 * `hidden` (boolean): whether to show this perk action in the Favor GUI (when the perk is not hidden)
 
 Use different tags depending on the `type`. `type` can be one of the following:
@@ -146,9 +147,7 @@ Use different tags depending on the `type`. `type` can be one of the following:
 * `"special_price"`: adds or removes discount prices with villagers
   * Requires `multiplier` which is the amount to increase or decrease prices for villager trades
 * `"patron"`: causes the player to declare or lose a patron deity
-  * Requires `id` which is the deity ID
-  * Optional: use `favor` to add/remove favor points from the previous patron
-  * Optional: use `multiplier` to add/remove favor decay for the new patron (from 0 to 1)
+  * Requires `patron` to be a [Patron](#patron) tag
 * `"unlock"`: causes the player to unlock a deity
   * Requires `id` which is the ID of the deity to unlock
 * `"xp"`: adds or removes experience when the player picks up an XP orb
@@ -156,6 +155,28 @@ Use different tags depending on the `type`. `type` can be one of the following:
 * `"add_decay"`: adds or removes favor decay for a deity
   * Requires `multiplier` which is the amount of favor decay to add or remove
   * Requires `id` which is the deity ID
+
+#### Patron
+Contains information about the result of declaring a patron.
+* `"deity"`: the namespaced deity ID of the patron. Required.
+* `"penalty"`: the amount of favor to remove from the previous patron, if any. Optional. Defaults to 0.
+* `"decay"`: the amount to change favor decay chance for the new patron. This is reset to the value in the config when the patron changes. Optional. Defaults to 0.
+* `"perk_chance"`: the amount to add to the probability of "random tick" perks. This is reset to 0 when the patron changes. Optional. Defaults to 0.
+
+##### Patron Example
+```
+"action": [
+  {
+    "type": "patron",
+    "patron": {
+      "deity": "greek:zeus",
+      "penalty": -1000,
+      "decay": -0.5,
+      "perk_chance": 0.15
+    }
+  }
+]
+```
 
 #### Example
 This Perk Action will give the player Poison I for 220 ticks (11 seconds)
