@@ -2,12 +2,7 @@
 Welcome to the RPG Gods wiki! This wiki will provide information necessary to customize RPG Gods. On its own, RPG Gods does (almost) nothing. Data packs are required in order to fully realize the mod's potential.
 
 ## Data packs
-The following RPG Gods data packs are available to use as-is, but they are better used as a template for modpack creators to build upon.
-* Greek Gods
-  * [Data pack](https://www.curseforge.com/minecraft/mc-mods/rpg-gods/download/3755275) (16.5.2)
-  * [Resource pack](https://www.curseforge.com/minecraft/mc-mods/rpg-gods/download/3732634) (16.5.1)
-* Greek Gods: Greek Fantasy edition
-  * WIP
+There are a few pre-built RPG Gods data and resource packs, but they are better used as a template for modpack creators to build upon. See the [releases](https://github.com/skyjay1/RPG-Gods/releases) tab for a complete list.
 
 ## Getting Started
 To add your own content to RPG Gods, create a data pack with JSON files and a resource pack with localization and textures. Then simply add those to a world where RPG Gods is installed, and the rest will be done for you! For examples, download one of the data packs listed [above](data-packs).
